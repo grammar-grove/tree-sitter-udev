@@ -1,0 +1,172 @@
+====================
+Match and assignment
+====================
+
+# Allow a group to use the device
+SUBSYSTEM=="usb", ATTR{idVendor}=="1234", MODE="0660", GROUP="plugdev"
+
+---
+
+(rules
+  (comment)
+  (rule
+    (match
+      (match_op)
+      (value
+        (content)))
+    (match
+      (attribute)
+      (match_op)
+      (value
+        (content)))
+    (assignment
+      (assignment_op)
+      (value
+        (content)))
+    (assignment
+      (assignment_op)
+      (value
+        (content)))))
+
+====================
+Patterns and substitutions
+====================
+
+KERNEL=="ttyUSB[0-9]*|ttyACM?", SYMLINK+="serial/%k-$attr{serial}-%E{ID_PORT}"
+
+---
+
+(rules
+  (rule
+    (match
+      (match_op)
+      (value
+        (content
+          (pattern)
+          (pattern)
+          (pattern)
+          (pattern))))
+    (assignment
+      (assignment_op)
+      (value
+        (content
+          (fmt_sub)
+          (var_sub
+            (attribute))
+          (fmt_sub
+            (env_var)))))))
+
+====================
+Continued line and builtins
+====================
+
+ACTION=="add", \
+  IMPORT{builtin}="usb_id", RUN{program}+="/usr/bin/true $env{DEVNAME}"
+
+---
+
+(rules
+  (rule
+    (match
+      (match_op)
+      (value
+        (content)))
+    (linebreak)
+    (assignment
+      (import_type)
+      (assignment_op)
+      (value
+        (content)))
+    (assignment
+      (run_type)
+      (assignment_op)
+      (value
+        (content
+          (var_sub
+            (env_var)))))))
+
+====================
+C-style escapes, test mode and labels
+====================
+
+TEST{0444}=="power/control", ENV{X}=e"a\tb"
+GOTO="end"
+LABEL="end"
+
+---
+
+(rules
+  (rule
+    (match
+      (octal)
+      (match_op)
+      (value
+        (content)))
+    (assignment
+      (env_var)
+      (assignment_op)
+      (value
+        (content
+          (c_escape)))))
+  (rule
+    (assignment
+      (assignment_op)
+      (value
+        (content))))
+  (rule
+    (assignment
+      (assignment_op)
+      (value
+        (content)))))
+
+====================
+Trailing comma
+====================
+
+KERNEL=="loop0", MODE="0600",
+
+---
+
+(rules
+  (rule
+    (match
+      (match_op)
+      (value
+        (content)))
+    (assignment
+      (assignment_op)
+      (value
+        (content)))))
+
+====================
+Hyphens, colons and slashes in braces
+====================
+
+ATTR{power-state}=="on", ATTR{id:vendor}=="1", ENV{ID-EXTRA}="1"
+SYSCTL{net/ipv4/ip_forward}="1"
+
+---
+
+(rules
+  (rule
+    (match
+      (attribute)
+      (match_op)
+      (value
+        (content)))
+    (match
+      (attribute)
+      (match_op)
+      (value
+        (content)))
+    (assignment
+      (env_var)
+      (assignment_op)
+      (value
+        (content))))
+  (rule
+    (assignment
+      (kernel_param)
+      (assignment_op)
+      (value
+        (content)))))

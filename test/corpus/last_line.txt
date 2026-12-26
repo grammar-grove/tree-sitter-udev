@@ -1,0 +1,13 @@
+====================
+Last line without a newline
+====================
+
+LABEL="end"
+---
+
+(rules
+  (rule
+    (assignment
+      (assignment_op)
+      (value
+        (content)))))

@@ -1,0 +1,9 @@
+# Permissions for a USB serial adapter
+# <- comment
+SUBSYSTEM=="tty", ATTRS{idVendor}=="1234", MODE="0660"
+# <- keyword
+#        ^ operator
+#          ^ string
+#                 ^ keyword
+#                                          ^ property
+#                                              ^ operator
